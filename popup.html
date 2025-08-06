@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Gemini Translator</title>
+  <style>
+    body {
+      width: 350px;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    input[type="text"] {
+      margin-bottom: 10px;
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px;
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #3367d6;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 5px;
+      border-radius: 4px;
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    
+    /* Toggle switch styling */
+    .toggle-switch input[type="checkbox"] {
+      display: none;
+    }
+    
+    .toggle-switch input:checked + label {
+      background-color: #4285f4;
+    }
+    
+    .toggle-switch input:checked + label span {
+      transform: translateX(26px);
+    }
+    
+    /* Translation section styling */
+    .translation-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #e0e0e0;
+    }
+    
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 60px;
+    }
+    
+    #translateBtn, #translateHinglishBtn {
+      margin-top: 10px;
+      width: 100%;
+    }
+    
+    #translationResult, #hinglishTranslationResult {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #f0f0f0;
+      border-radius: 4px;
+      min-height: 40px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    
+    .loading {
+      color: #666;
+      font-style: italic;
+    }
+    
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Simple Gemini Translator</h2>
+    
+    <!-- API Key Section -->
+    <label for="apiKey">Enter your Gemini API Key:</label>
+    <input type="text" id="apiKey" placeholder="API Key">
+    <button id="saveBtn">Save API Key</button>
+    <div id="status" class="status"></div>
+    
+    <!-- Toggle Switch Section -->
+    <div style="margin-top: 15px; display: flex; align-items: center;">
+      <label for="toggleTranslator" style="margin-right: 10px;">Auto-Translator:</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="toggleTranslator" checked>
+        <label for="toggleTranslator" style="position: relative; display: inline-block; width: 50px; height: 24px; background-color: #ccc; border-radius: 12px; cursor: pointer; transition: 0.4s;">
+          <span style="position: absolute; height: 20px; width: 20px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: 0.4s;"></span>
+        </label>
+        <span id="toggleStatus" style="margin-left: 10px; font-weight: bold;">ON</span>
+      </div>
+    </div>
+    
+    <!-- Translation Section - English to Hinglish -->
+    <div class="translation-section">
+      <h3>English to Hinglish Translator</h3>
+      <label for="englishInput">Enter English text:</label>
+      <textarea id="englishInput" placeholder="Type your English text here..."></textarea>
+      <button id="translateBtn">Translate to Hinglish</button>
+      <div id="translationResult"></div>
+    </div>
+    
+    <!-- Translation Section - Hinglish to English -->
+    <div class="translation-section">
+      <h3>Hinglish to English Translator</h3>
+      <label for="hinglishInput">Enter Hinglish text:</label>
+      <textarea id="hinglishInput" placeholder="Type your Hinglish text here..."></textarea>
+      <button id="translateHinglishBtn">Translate to English</button>
+      <div id="hinglishTranslationResult"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
